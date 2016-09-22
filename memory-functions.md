@@ -55,17 +55,17 @@ printf("n2 = %d, %d, %p\n", n2->isvalid, n2->size, n2->next);
 
 We essentially iterate through both buffers, copying over each byte over until we have copied `n` bytes. What if one of the buffers is less than `n` bytes? I suppose it's the responsibility of the programmer to make sure `n` is less than number of allocated bytes for both `src` and `dest`.
 
-We cast the memory pointers to `char *` to we can manipulate individual bytes, and essentially copy over byte by byte from the `src` into the `dest`.
+We cast the memory pointers to `char *` so we can manipulate individual bytes, and essentially copy over byte by byte from the `src` into the `dest`. For `memccpy`, if we hit that a given byte is equal to `c` (as an unsigned char), then we terminate the process.
 
 ```c
 void *memmove(void *dest, const void *src, size_t n);
 /* 
-** Copies n bytes from memory area src to memory area dest.
+** Copies n bytes from memory area `src` to memory area `dest`.
 ** The memory areas may overlap: copying takes place as 
-** though the bytes in src are first copied into a temporary array 
-** that does not overlap src or dest, and the bytes are then copied 
-** from the temporary array to dest.
-** Returns a pointer to dest.
+** though the bytes in `src` are first copied into a temporary array 
+** that does not overlap `src` or `dest`, and the bytes are then copied 
+** from the temporary array to `dest`.
+** Returns a pointer to `dest`.
 */
 ```
 
