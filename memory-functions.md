@@ -12,7 +12,7 @@ void *memset(void *s, int c, size_t n);
 
 In order to effectively read and write to these individual buckets, we should cast the pointer to this memory as a `char *` type otherwise we won't be able to effectively manipulate this memory. Since each char is **one byte**, it nicely correlates to each bucket of memory being **one byte**. This is in line with the function's interface calls often look like `memset(buffer, '\0', 10)`.
 
-`memset` takes an int mainly for legacy reasons, we believe it casts it to an `unsigned char`.
+`memset` takes an int mainly for legacy reasons, it should be an `unsigned char` - the max value of which is 255 (also the upper bound of the extended ASCII table). Our internal implementation should cast it as such.
 
 ```c
 void bzero(char *s, int n); 
