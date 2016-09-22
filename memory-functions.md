@@ -1,13 +1,6 @@
-```c
-#include <string.h>
-void bzero(char *s, int n); 
-/*
-** Copies n bytes, each with a value of zero, into string s.
-*/
-```
+All these functions, sans our custom implementation, exist in the `string.h` standard header.
 
 ```c
-#include <string.h>
 void *memset(void *s, int c, size_t n);
 /* 
 ** Fills first n bytes if memory pointed to by s, with the value c.
@@ -16,7 +9,13 @@ void *memset(void *s, int c, size_t n);
 ```
 
 ```c
-#include <string.h>
+void bzero(char *s, int n); 
+/*
+** Copies n bytes, each with a value of zero, into string s.
+*/
+```
+
+```c
 void *memcpy(void *dest, const void *src, size_t n); 
 /* 
 ** Copies n bytes from memory area src to memory area dest.
@@ -35,7 +34,6 @@ void *memccpy(void *dest, const void *src, int c, size_t n);
 ```
 
 ```c
-#include <string.h>
 void *memmove(void *dest, const void *src, size_t n);
 /* 
 ** Copies n bytes from memory area src to memory area dest.
@@ -48,7 +46,6 @@ void *memmove(void *dest, const void *src, size_t n);
 ```
 
 ```c
-#include <string.h>
 void *memchr(const void *s, int c, size_t n);
 /* 
 ** scans the initial n bytes of the memory area pointed to by s for the first instance of c.
@@ -81,9 +78,9 @@ void *rawmemchr(const void *s, int c);
 */
 ```
 
-```c
-#include <string.h>
+Our custom implementations 🌟:
 
+```c
 int memcmp(const void *s1, const void *s2, size_t n);
 /*
 ** Compares the first n bytes (each interpreted as
