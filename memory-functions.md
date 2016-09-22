@@ -8,6 +8,10 @@ void *memset(void *s, int c, size_t n);
 */
 ```
 
+`memset` is a foundational kind of a routine, so it makes sense to implement this first. We get a `void *` pointer to some strip of memory, `| 0x0 | 0x1 | 0x2 | 0x3 | ... |` with each bucket being **one byte**. 
+
+In order to effectively read and write to these individual buckets, we should cast the pointer to this memory as a `char *` type otherwise we won't be able to effectively manipulate this memory. Since each char is **one byte**, it nicely correlates to each bucket of memory being **one char**. This is line with the function's interface calls often look like `memset(buffer, '\0', 10)`.
+
 ```c
 void bzero(char *s, int n); 
 /*
@@ -31,7 +35,18 @@ void *memccpy(void *dest, const void *src, int c, size_t n);
 ** Returns a pointer to the next character in dest after c, 
 ** or NULL if c was not found in the first n characters of src.
 */
+
+// memcpy really shines when you are trying to copy some generic, usually less structured, memory from one location to another:
+node_t n = {.isvalid = 1, .size = 367, .next = NULL};
+node_t *n2;
+char buffer[4096];
+
+memcpy(buffer+10, &n, sizeof(node_t));
+n2 = (node_t*)(buffer+10);
+
+printf("n2 = %d, %d, %p\n", n2->isvalid, n2->size, n2->next);
 ```
+
 
 ```c
 void *memmove(void *dest, const void *src, size_t n);
