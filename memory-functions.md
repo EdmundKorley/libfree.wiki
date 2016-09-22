@@ -69,6 +69,8 @@ void *memmove(void *dest, const void *src, size_t n);
 */
 ```
 
+`memmove` deals with overlapping buffers by using an intermediary buffer we can implement this by first using `memcopy` to an intermediary buffer then another `memcopy` routine for the `dest` buffer.
+
 ```c
 void *memchr(const void *s, int c, size_t n);
 /* 
