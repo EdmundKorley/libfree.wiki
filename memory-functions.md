@@ -10,7 +10,7 @@ void *memset(void *s, int c, size_t n);
 
 `memset` is a foundational kind of a routine, so it makes sense to implement this first. We get a `void *` pointer to some strip of memory, `| 0x0 | 0x1 | 0x2 | 0x3 | ... |` with each bucket being **one byte**. 
 
-In order to effectively read and write to these individual buckets, we should cast the pointer to this memory as a `char *` type otherwise we won't be able to effectively manipulate this memory. Since each char is **one byte**, it nicely correlates to each bucket of memory being **one char**. This is line with the function's interface calls often look like `memset(buffer, '\0', 10)`.
+In order to effectively read and write to these individual buckets, we should cast the pointer to this memory as a `char *` type otherwise we won't be able to effectively manipulate this memory. Since each char is **one byte**, it nicely correlates to each bucket of memory being **one byte**. This is in line with the function's interface calls often look like `memset(buffer, '\0', 10)`.
 
 ```c
 void bzero(char *s, int n); 
