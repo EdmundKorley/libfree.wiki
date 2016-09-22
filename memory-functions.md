@@ -78,8 +78,6 @@ void *rawmemchr(const void *s, int c);
 */
 ```
 
-Our custom implementations 🌟:
-
 ```c
 int memcmp(const void *s1, const void *s2, size_t n);
 /*
@@ -98,6 +96,8 @@ int memcmp(const void *s1, const void *s2, size_t n);
 **       If n is zero, the return value is zero.
 */
 ```
+
+Our custom implementations 🌟:
 
 ```c
 void *ft_memalloc(size_t size);
