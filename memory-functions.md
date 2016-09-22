@@ -49,6 +49,7 @@ n2 = (node_t*)(buffer+10);
 printf("n2 = %d, %d, %p\n", n2->isvalid, n2->size, n2->next);
 ```
 
+`memcpy` seems distinct enough for it and its related functions to be implemented next. We probably need to check if memory between `dest` and `src` overlaps, in which case we return `NULL`? Otherwise, we essentially iterate through both buffers, copying over each byte over until we have copied `n` bytes. What if one of the buffers is less than `n` bytes? I suppose it's the responsibility of the programmer to make sure `n` is less than allocated memory for `src` and `dest`.
 
 ```c
 void *memmove(void *dest, const void *src, size_t n);
