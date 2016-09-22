@@ -149,4 +149,15 @@ void ft_memdel(void **ap);
 */
 ```
 
-We can `free` this memory in a pretty straight-forward fashion. [How does `free` know when to stop?](http://stackoverflow.com/a/1518718)
+We can `free` this memory in a pretty straight-forward fashion. [How does `free` know when to stop?](http://stackoverflow.com/a/1518718). Apparently, when you allocate memory there is slightly more not-really-accessible memory (the header) that is allocated to store information about how big the block is. This is information is used in the `free` call.
+
+```
+ ____ The allocated block ____
+/                             \
++--------+--------------------+
+| Header | Your data area ... |
++--------+--------------------+
+          ^
+          |
+          +-- The address you are given
+```
