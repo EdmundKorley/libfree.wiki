@@ -69,7 +69,7 @@ void *memmove(void *dest, const void *src, size_t n);
 */
 ```
 
-`memmove` deals with overlapping buffers by using an intermediary buffer we can implement this by first using `memcopy` to an intermediary buffer then another `memcopy` routine for the `dest` buffer.
+`memmove` deals with overlapping buffers by using an intermediary buffer we can implement this by first using `memcopy` to an intermediary buffer (remember to `free` this!) then another `memcopy` routine for the `dest` buffer.
 
 ```c
 void *memchr(const void *s, int c, size_t n);
@@ -104,6 +104,8 @@ void *rawmemchr(const void *s, int c);
 */
 ```
 
+Here we implement a search for a given byte in the memory, returning address for the first occurrence of that byte. `memchr` starts from beginning address, while `memrchr` starts from terminus address. Use `rawmemchr` if you know byte exists as is in the memory strip, we can use an optimized search algorithm here. It looks like the standard implement is a highly-optimized low-level search but we will use binary search just for kicks 😄 
+
 ```c
 int memcmp(const void *s1, const void *s2, size_t n);
 /*
@@ -123,6 +125,8 @@ int memcmp(const void *s1, const void *s2, size_t n);
 */
 ```
 
+Like `strcmp`, but at the byte level. `s1 - s2` is the direction we want our difference in.
+
 Our custom implementations 🌟:
 
 ```c
@@ -130,10 +134,12 @@ void *ft_memalloc(size_t size);
 /* 
 ** Allocates (with malloc(3)) and returns a “fresh” memory area.
 ** The memory allocated is initialized to 0. If the allocation fails, the function returns NULL.
-** Takes in size of memory to be alllocated. Returns a pointer to the allocated memory.
+** Takes in size of memory to be allocated. Returns a pointer to the allocated memory.
 ** can use malloc(3)
 */
 ```
+
+We can back this with a `malloc` call followed by a `bzero`.
 
 ```c
 void ft_memdel(void **ap);
@@ -142,3 +148,5 @@ void ft_memdel(void **ap);
 ** then puts the pointer to NULL.
 */
 ```
+
+We can `free` this memory in a pretty straight-forward fashion. [How does `free` know when to stop?](http://stackoverflow.com/a/1518718)
