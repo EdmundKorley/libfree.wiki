@@ -20,10 +20,7 @@ void *memcpy(void *dest, const void *src, size_t n);
 ** The memory areas must not overlap.
 ** Use memmove(3) if the memory areas do overlap.
 */
-```
 
-```c
-#include <string.h>
 void *memccpy(void *dest, const void *src, int c, size_t n);
 /* 
 ** Copies no more than n bytes from memory area src to memory area dest, 
