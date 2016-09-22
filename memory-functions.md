@@ -19,6 +19,8 @@ void bzero(char *s, int n);
 */
 ```
 
+This relatively straightforward, as it will be essentially an overlay on `memset` where our value to be filled is `0` aliased as `\0`.
+
 ```c
 void *memcpy(void *dest, const void *src, size_t n); 
 /* 
