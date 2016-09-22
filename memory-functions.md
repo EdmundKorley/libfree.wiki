@@ -1,6 +1,9 @@
 ```c
 #include <string.h>
-void bzero(char *s, int n); // Copies n bytes, each with a value of zero, into string s.
+void bzero(char *s, int n); 
+/*
+** Copies n bytes, each with a value of zero, into string s.
+*/
 ```
 
 ```c
